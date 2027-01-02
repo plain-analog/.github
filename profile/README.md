@@ -41,20 +41,20 @@ PlainAnalog is a **loose, composable workflow proposal** built on independent pl
 <!-- BEGIN AUTO-GENERATED: ECOSYSTEM -->
 ## Ecosystem Snapshot (Auto-Synced)
 
-> Synced from [`plain-analog/tools`](https://github.com/plain-analog/tools) (`manifest.json` & `compatible.json`) — Latest release [`v0.1.0-20270102`](https://github.com/plain-analog/tools/releases/tag/v0.1.0-20270102) (2027-01-02) · **10** Included tools across **6** toolboxes · **9** Open PDKs (`v0.5.0`) · **1** Verified Compatible external tool. Full bilingual catalog at [`plain-analog.github.io/ecosystem.html`](https://plain-analog.github.io/ecosystem.html).
+> Synced from [`plain-analog/tools`](https://github.com/plain-analog/tools) (`manifest.json` & `compatible.json`) — Latest release [`v0.1.0-20270102.3`](https://github.com/plain-analog/tools/releases/tag/v0.1.0-20270102.3) (2027-01-02) · **10** Included tools across **6** toolboxes · **9** Open PDKs (`v0.6.1`) · **1** Verified Compatible external tool. Full bilingual catalog at [`plain-analog.github.io/ecosystem.html`](https://plain-analog.github.io/ecosystem.html).
 
 ### Included Tools & Toolboxes
 
 | Tool | Toolbox | Role | Release | License | Upstream |
 | --- | --- | --- | --- | --- | --- |
 | **`toa`** _(fmt 0.3)_ | `plain-core` _(core)_ | Plain-text circuit object model, sealing, netlist assembly, and evidence ledger | `v0.3.4` | `MIT` | [`true-openaccess/toa`](https://github.com/true-openaccess/toa) |
-| **`rnl`** _(fmt 0.4)_ | `plain-core` _(core)_ | Plain-text schematic annotations embedded inside SPICE/Spectre netlists | `core-v0.7.1` | `MIT` | [`rich-netlist/rnl`](https://github.com/rich-netlist/rnl) |
+| **`rnl`** _(fmt 0.4)_ | `plain-core` _(core)_ | Plain-text schematic annotations embedded inside SPICE/Spectre netlists | `core-v0.7.2` | `MIT` | [`rich-netlist/rnl`](https://github.com/rich-netlist/rnl) |
 | **`laylark`** _(fmt 0.2)_ | `plain-core` _(core)_ | Plain-text procedural analog/mixed-signal layout language (.lyk), assertions, and GDSII generator | `core-v0.2.4` | `MIT` | [`layout-lark/laylark`](https://github.com/layout-lark/laylark) |
 | **`ngspice`** | `open-sim` | Minimal headless SPICE circuit simulator with spinit, XSPICE code models, and OSDI compact models | `ngspice-47` + `ngspice-osdi-v0.4.0` | `BSD-3-Clause` | [`ngspice/ngspice`](https://github.com/ngspice/ngspice) |
 | **`pa-verify`** | `open-pv` | Unified read-only headless DRC/LVS/2.5D-PEX CLI backed by pinned KLayout Python wheels and Qt-less pv-engine (strmrun + Ruby) | `v0.30.14` + `pv-engine-v0.30.14-r2` | `GPL-3.0-or-later` | [`KLayout/klayout`](https://github.com/KLayout/klayout) |
-| **`seancer`** | `remote-eda` | Remote EDA job scheduler client for offloading simulation and physical verification runs (remote server use optional) | `client/v0.4.2` | `MIT` | [`many-question/seancer`](https://github.com/many-question/seancer) |
+| **`seancer`** | `remote-eda` | Remote EDA job scheduler client for offloading simulation and physical verification runs (remote server use optional) | `client/v0.4.4` | `MIT` | [`many-question/seancer`](https://github.com/many-question/seancer) |
 | **`toa-viewer`** | `viewers` | Optional interactive desktop browser for TOA libraries, interfaces, circuits, testbenches, layouts, and evidence records | `viewer-v0.1.4` | `MIT` | [`true-openaccess/toa`](https://github.com/true-openaccess/toa) |
-| **`rnl-viewer`** | `viewers` | Optional interactive desktop viewer for RNL schematics and TOA libraries | `viewer-v0.7.2` | `MIT` | [`rich-netlist/rnl`](https://github.com/rich-netlist/rnl) |
+| **`rnl-viewer`** | `viewers` | Optional interactive desktop viewer for RNL schematics and TOA libraries | `viewer-v0.7.3` | `MIT` | [`rich-netlist/rnl`](https://github.com/rich-netlist/rnl) |
 | **`laylark-viewer`** | `viewers` | Optional interactive desktop viewer for Laylark (.lyk) layouts and GDSII inspection | `viewer-v0.2.4` | `MIT` | [`layout-lark/laylark`](https://github.com/layout-lark/laylark) |
 | **`adctoolbox`** | `toolbox-adc` _(online)_ | Python toolkit for ADC spectral metrics (ENOB, SNDR, SFDR, THD), sine fitting, INL/DNL, and SAR/redundancy weight calibration | `v0.9.4` | `MIT` | [`Arcadia-1/ADCToolbox`](https://github.com/Arcadia-1/ADCToolbox) |
 
@@ -62,7 +62,7 @@ PlainAnalog is a **loose, composable workflow proposal** built on independent pl
 - `--profile full`: adds `viewers`, `sky130A`, `gf180mcuD`, `ihp_sg13g2`
 - Optional online-only Python venv toolboxes (never bundled in `-core`/`-full`): `--toolbox toolbox-adc`
 
-### Open PDK Packs ([`plain-analog/pdks v0.5.0`](https://github.com/plain-analog/pdks/releases/tag/v0.5.0))
+### Open PDK Packs ([`plain-analog/pdks v0.6.1`](https://github.com/plain-analog/pdks/releases/tag/v0.6.1))
 
 | PDK | Description | Upstream Pin | License | Profiles |
 | --- | --- | --- | --- | --- |
@@ -76,7 +76,7 @@ PlainAnalog is a **loose, composable workflow proposal** built on independent pl
 | [`gf180mcuD`](https://github.com/plain-analog/pdks/tree/main/gf180mcuD) | GlobalFoundries GF180MCUD Open PDK Complete Pack | `open_pdks 1.0.620` (`volare@c6d73a3`) | `Apache-2.0` | `full` |
 | [`ihp_sg13g2`](https://github.com/plain-analog/pdks/tree/main/ihp_sg13g2) | IHP SG13G2 Open PDK Complete Pack | `IHP-Open-PDK@8437402` | `Apache-2.0` | `full` |
 
-- All **9** packs ship in [`plain-analog/pdks v0.5.0`](https://github.com/plain-analog/pdks/releases/tag/v0.5.0) as self-contained `*-complete.tar.gz` archives with pre-bundled verified SPICE models, native TOA `lay` technology objects, 21 core `stdcells/` (plus 82 native BWP12T + Liberty on synthetic packs), and are pre-bundled in every `-core` and `-full` offline archive.
+- All **9** packs ship in [`plain-analog/pdks v0.6.1`](https://github.com/plain-analog/pdks/releases/tag/v0.6.1) as self-contained `*-complete.tar.gz` archives with pre-bundled verified SPICE models, native TOA `lay` technology objects, 21 core `stdcells/` (plus 82 native BWP12T + Liberty on synthetic packs), and are pre-bundled in every `-core` and `-full` offline archive.
 
 ### Verified Compatible Ecosystem Tools
 
