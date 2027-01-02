@@ -41,7 +41,7 @@ PlainAnalog is a **loose, composable workflow proposal** built on independent pl
 <!-- BEGIN AUTO-GENERATED: ECOSYSTEM -->
 ## Ecosystem Snapshot (Auto-Synced)
 
-> Synced from [`plain-analog/tools`](https://github.com/plain-analog/tools) (`manifest.json` & `compatible.json`) — Latest release [`v0.1.0-20270102.3`](https://github.com/plain-analog/tools/releases/tag/v0.1.0-20270102.3) (2027-01-02) · **10** Included tools across **6** toolboxes · **9** Open PDKs (`v0.6.1`) · **1** Verified Compatible external tool. Full bilingual catalog at [`plain-analog.github.io/ecosystem.html`](https://plain-analog.github.io/ecosystem.html).
+> Synced from [`plain-analog/tools`](https://github.com/plain-analog/tools) (`manifest.json` & `compatible.json`) — Latest release [`v0.1.0-20270102.4`](https://github.com/plain-analog/tools/releases/tag/v0.1.0-20270102.4) (2027-01-02) · **10** Included tools across **6** toolboxes · **9** Open PDKs (`v0.6.2`) · **1** Verified Compatible external tool. Full bilingual catalog at [`plain-analog.github.io/ecosystem.html`](https://plain-analog.github.io/ecosystem.html).
 
 ### Included Tools & Toolboxes
 
@@ -62,7 +62,7 @@ PlainAnalog is a **loose, composable workflow proposal** built on independent pl
 - `--profile full`: adds `viewers`, `sky130A`, `gf180mcuD`, `ihp_sg13g2`
 - Optional online-only Python venv toolboxes (never bundled in `-core`/`-full`): `--toolbox toolbox-adc`
 
-### Open PDK Packs ([`plain-analog/pdks v0.6.1`](https://github.com/plain-analog/pdks/releases/tag/v0.6.1))
+### Open PDK Packs ([`plain-analog/pdks v0.6.2`](https://github.com/plain-analog/pdks/releases/tag/v0.6.2))
 
 | PDK | Description | Upstream Pin | License | Profiles |
 | --- | --- | --- | --- | --- |
@@ -76,7 +76,7 @@ PlainAnalog is a **loose, composable workflow proposal** built on independent pl
 | [`gf180mcuD`](https://github.com/plain-analog/pdks/tree/main/gf180mcuD) | GlobalFoundries GF180MCUD Open PDK Complete Pack | `open_pdks 1.0.620` (`volare@c6d73a3`) | `Apache-2.0` | `full` |
 | [`ihp_sg13g2`](https://github.com/plain-analog/pdks/tree/main/ihp_sg13g2) | IHP SG13G2 Open PDK Complete Pack | `IHP-Open-PDK@8437402` | `Apache-2.0` | `full` |
 
-- All **9** packs ship in [`plain-analog/pdks v0.6.1`](https://github.com/plain-analog/pdks/releases/tag/v0.6.1) as self-contained `*-complete.tar.gz` archives with pre-bundled verified SPICE models, native TOA `lay` technology objects, 21 core `stdcells/` (plus 82 native BWP12T + Liberty on synthetic packs), and are pre-bundled in every `-core` and `-full` offline archive.
+- All **9** packs ship in [`plain-analog/pdks v0.6.2`](https://github.com/plain-analog/pdks/releases/tag/v0.6.2) as self-contained `*-complete.tar.gz` archives with pre-bundled verified SPICE models, native TOA `lay` technology objects, 21 core `stdcells/` (plus 82 native BWP12T + Liberty on synthetic packs), and are pre-bundled in every `-core` and `-full` offline archive.
 
 ### Verified Compatible Ecosystem Tools
 
