@@ -41,7 +41,7 @@ PlainAnalog is a **loose, composable workflow proposal** built on independent pl
 <!-- BEGIN AUTO-GENERATED: ECOSYSTEM -->
 ## Ecosystem Snapshot (Auto-Synced)
 
-> Synced from [`plain-analog/tools`](https://github.com/plain-analog/tools) (`manifest.json` & `compatible.json`) — Latest release [`v0.1.0-20270101.4`](https://github.com/plain-analog/tools/releases/tag/v0.1.0-20270101.4) (2027-01-01) · **10** Included tools across **6** toolboxes · **9** Open PDKs (`v0.4.0`) · **1** Verified Compatible external tool. Full bilingual catalog at [`plain-analog.github.io/ecosystem.html`](https://plain-analog.github.io/ecosystem.html).
+> Synced from [`plain-analog/tools`](https://github.com/plain-analog/tools) (`manifest.json` & `compatible.json`) — Latest release [`v0.1.0-20270102`](https://github.com/plain-analog/tools/releases/tag/v0.1.0-20270102) (2027-01-02) · **10** Included tools across **6** toolboxes · **9** Open PDKs (`v0.5.0`) · **1** Verified Compatible external tool. Full bilingual catalog at [`plain-analog.github.io/ecosystem.html`](https://plain-analog.github.io/ecosystem.html).
 
 ### Included Tools & Toolboxes
 
@@ -62,21 +62,21 @@ PlainAnalog is a **loose, composable workflow proposal** built on independent pl
 - `--profile full`: adds `viewers`, `sky130A`, `gf180mcuD`, `ihp_sg13g2`
 - Optional online-only Python venv toolboxes (never bundled in `-core`/`-full`): `--toolbox toolbox-adc`
 
-### Open PDK Packs ([`plain-analog/pdks`](https://github.com/plain-analog/pdks) `v0.4.0`)
+### Open PDK Packs ([`plain-analog/pdks v0.5.0`](https://github.com/plain-analog/pdks/releases/tag/v0.5.0))
 
-| PDK | Description | Version | License | Profiles |
+| PDK | Description | Upstream Pin | License | Profiles |
 | --- | --- | --- | --- | --- |
-| [`mock180`](https://github.com/plain-analog/pdks/tree/main/mock180) | mock180 Synthetic Teaching CMOS (1P4M, 180 nm, 1.8 V) | `v0.4.0` | `MIT` | `core`, `full` |
-| [`mock130`](https://github.com/plain-analog/pdks/tree/main/mock130) | mock130 Synthetic Teaching CMOS (1P4M, 130 nm, 1.2 V) | `v0.4.0` | `MIT` | `--pdk` |
-| [`mock90`](https://github.com/plain-analog/pdks/tree/main/mock90) | mock90 Synthetic Teaching CMOS (1P4M, 90 nm, 1.2 V) | `v0.4.0` | `MIT` | `--pdk` |
-| [`mock65`](https://github.com/plain-analog/pdks/tree/main/mock65) | mock65 Synthetic Teaching CMOS (1P4M, 65 nm, 1.2 V) | `v0.4.0` | `MIT` | `--pdk` |
-| [`mock40`](https://github.com/plain-analog/pdks/tree/main/mock40) | mock40 Synthetic Teaching CMOS (1P4M, 40 nm, 1.1 V) | `v0.4.0` | `MIT` | `--pdk` |
-| [`mock28`](https://github.com/plain-analog/pdks/tree/main/mock28) | mock28 Synthetic Teaching CMOS (1P4M, 28 nm, 0.9 V) | `v0.4.0` | `MIT` | `--pdk` |
-| [`sky130A`](https://github.com/plain-analog/pdks/tree/main/sky130A) | SkyWater SKY130A Open PDK Complete Pack | `v0.4.0` | `Apache-2.0` | `full` |
-| [`gf180mcuD`](https://github.com/plain-analog/pdks/tree/main/gf180mcuD) | GlobalFoundries GF180MCUD Open PDK Complete Pack | `v0.4.0` | `Apache-2.0` | `full` |
-| [`ihp_sg13g2`](https://github.com/plain-analog/pdks/tree/main/ihp_sg13g2) | IHP SG13G2 Open PDK Complete Pack | `v0.4.0` | `Apache-2.0` | `full` |
+| [`mock180`](https://github.com/plain-analog/pdks/tree/main/mock180) | mock180 Synthetic Teaching CMOS (1P4M, 180 nm, 1.8 V) | `openpdk@e1d7db8` + `OpenSTD@8a67aa5` | `MIT` | `core`, `full` |
+| [`mock130`](https://github.com/plain-analog/pdks/tree/main/mock130) | mock130 Synthetic Teaching CMOS (1P4M, 130 nm, 1.2 V) | `openpdk@e1d7db8` + `OpenSTD@8a67aa5` | `MIT` | `--pdk` |
+| [`mock90`](https://github.com/plain-analog/pdks/tree/main/mock90) | mock90 Synthetic Teaching CMOS (1P4M, 90 nm, 1.2 V) | `openpdk@e1d7db8` + `OpenSTD@8a67aa5` | `MIT` | `--pdk` |
+| [`mock65`](https://github.com/plain-analog/pdks/tree/main/mock65) | mock65 Synthetic Teaching CMOS (1P4M, 65 nm, 1.2 V) | `openpdk@e1d7db8` + `OpenSTD@8a67aa5` | `MIT` | `--pdk` |
+| [`mock40`](https://github.com/plain-analog/pdks/tree/main/mock40) | mock40 Synthetic Teaching CMOS (1P4M, 40 nm, 1.1 V) | `openpdk@e1d7db8` + `OpenSTD@8a67aa5` | `MIT` | `--pdk` |
+| [`mock28`](https://github.com/plain-analog/pdks/tree/main/mock28) | mock28 Synthetic Teaching CMOS (1P4M, 28 nm, 0.9 V) | `openpdk@e1d7db8` + `OpenSTD@8a67aa5` | `MIT` | `--pdk` |
+| [`sky130A`](https://github.com/plain-analog/pdks/tree/main/sky130A) | SkyWater SKY130A Open PDK Complete Pack | `open_pdks 1.0.620` (`volare@c6d73a3`) | `Apache-2.0` | `full` |
+| [`gf180mcuD`](https://github.com/plain-analog/pdks/tree/main/gf180mcuD) | GlobalFoundries GF180MCUD Open PDK Complete Pack | `open_pdks 1.0.620` (`volare@c6d73a3`) | `Apache-2.0` | `full` |
+| [`ihp_sg13g2`](https://github.com/plain-analog/pdks/tree/main/ihp_sg13g2) | IHP SG13G2 Open PDK Complete Pack | `IHP-Open-PDK@8437402` | `Apache-2.0` | `full` |
 
-- All **9** packs ship as self-contained `*-complete.tar.gz` archives with pre-bundled verified SPICE models, native TOA `lay` technology objects, 21 core `stdcells/`, and are pre-bundled in every `-core` and `-full` offline archive.
+- All **9** packs ship in [`plain-analog/pdks v0.5.0`](https://github.com/plain-analog/pdks/releases/tag/v0.5.0) as self-contained `*-complete.tar.gz` archives with pre-bundled verified SPICE models, native TOA `lay` technology objects, 21 core `stdcells/` (plus 82 native BWP12T + Liberty on synthetic packs), and are pre-bundled in every `-core` and `-full` offline archive.
 
 ### Verified Compatible Ecosystem Tools
 

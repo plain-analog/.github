@@ -13,6 +13,7 @@ import argparse
 import json
 import re
 import sys
+import urllib.error
 import urllib.request
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
@@ -21,6 +22,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_README = REPO_ROOT / "profile" / "README.md"
 DEFAULT_TOOLS_REPO = "plain-analog/tools"
 DEFAULT_TOOLS_REF = "main"
+DEFAULT_PDKS_REPO = "plain-analog/pdks"
 
 BEGIN_MARKER = "<!-- BEGIN AUTO-GENERATED: ECOSYSTEM -->"
 END_MARKER = "<!-- END AUTO-GENERATED: ECOSYSTEM -->"
@@ -116,10 +118,93 @@ def _ordered_tool_rows(manifest: Dict[str, Any]) -> List[Tuple[str, str, Optiona
     return rows
 
 
+def _load_json_optional(source: str) -> Optional[Dict[str, Any]]:
+    try:
+        return _load_json_source(source)
+    except (FileNotFoundError, urllib.error.HTTPError):
+        return None
+
+
+def _short_sha(value: Any) -> Optional[str]:
+    if not isinstance(value, str):
+        return None
+    s = value.strip()
+    if re.fullmatch(r"[0-9a-fA-F]{7,40}", s):
+        return s[:7].lower()
+    return None
+
+
+def _format_pdk_upstream_pin(pid: str, data: Optional[Dict[str, Any]]) -> str:
+    if not isinstance(data, dict):
+        return "—"
+    # Synthetic OpenPDK + OpenSTD lock (scripts/openpdk/upstream.json)
+    openpdk_sha = _short_sha(data.get("openpdk"))
+    openstd_sha = _short_sha(data.get("OpenSTD"))
+    if openpdk_sha:
+        parts = [f"`openpdk@{openpdk_sha}`"]
+        if openstd_sha:
+            parts.append(f"`OpenSTD@{openstd_sha}`")
+        return " + ".join(parts)
+
+    prov = data.get("provenance") if isinstance(data.get("provenance"), dict) else {}
+    volare = data.get("volare") if isinstance(data.get("volare"), dict) else {}
+
+    open_pdks_ver = prov.get("open_pdks_version")
+    volare_sha = _short_sha(volare.get("commit"))
+    if open_pdks_ver:
+        ver_str = f"`open_pdks {_md_escape(str(open_pdks_ver))}`"
+        if volare_sha:
+            return f"{ver_str} (`volare@{volare_sha}`)"
+        op_sha = _short_sha(prov.get("open_pdks_commit"))
+        if op_sha:
+            return f"{ver_str} (`@{op_sha}`)"
+        return ver_str
+
+    pdk_sha = _short_sha(prov.get("pdk_commit"))
+    if pdk_sha:
+        repo_url = str(prov.get("pdk_repo") or "").rstrip("/")
+        repo_name = repo_url.rsplit("/", 1)[-1] if "/" in repo_url else pid
+        return f"`{_md_escape(repo_name)}@{pdk_sha}`"
+
+    return "—"
+
+
+def resolve_pdk_upstream_pins(
+    manifest: Dict[str, Any],
+    pdks_dir: Optional[Path] = None,
+) -> Dict[str, str]:
+    pdks = manifest.get("pdks") or {}
+    pins: Dict[str, str] = {}
+    cache: Dict[str, Optional[Dict[str, Any]]] = {}
+
+    def _fetch(repo: str, ref: str, rel_path: str) -> Optional[Dict[str, Any]]:
+        if pdks_dir is not None:
+            key = str(pdks_dir / rel_path)
+        else:
+            key = f"https://raw.githubusercontent.com/{repo}/{ref}/{rel_path}"
+        if key not in cache:
+            cache[key] = _load_json_optional(key)
+        return cache[key]
+
+    for pid, pspec in pdks.items():
+        if not isinstance(pspec, dict):
+            continue
+        pdk_repo = str(pspec.get("upstream_repo") or DEFAULT_PDKS_REPO)
+        ver = str(pspec.get("version") or "").strip()
+        ref = f"v{ver}" if ver and not ver.startswith("v") else (ver or "main")
+        # Try per-pack <pid>/upstream.json first; fall back to shared scripts/openpdk/upstream.json for mock*
+        data = _fetch(pdk_repo, ref, f"{pid}/upstream.json")
+        if data is None and pid.startswith("mock"):
+            data = _fetch(pdk_repo, ref, "scripts/openpdk/upstream.json")
+        pins[pid] = _format_pdk_upstream_pin(pid, data)
+    return pins
+
+
 def render_ecosystem_section(
     manifest: Dict[str, Any],
     compatible: Dict[str, Any],
     tools_repo: str = DEFAULT_TOOLS_REPO,
+    pdk_upstream_pins: Optional[Dict[str, str]] = None,
 ) -> str:
     if manifest.get("schema") != "plain-analog-tools/1":
         raise ValueError(f"Unsupported manifest schema: {manifest.get('schema')!r}")
@@ -198,20 +283,26 @@ def render_ecosystem_section(
     # Open PDK Packs table
     core_pdk_set = set(core_prof.get("pdks") or [])
     full_pdk_set = set(full_prof.get("pdks") or [])
+    pdk_heading_link = (
+        f"[`plain-analog/pdks v{_md_escape(pdk_versions[0])}`](https://github.com/{DEFAULT_PDKS_REPO}/releases/tag/v{pdk_versions[0]})"
+        if len(pdk_versions) == 1
+        else f"[`plain-analog/pdks`](https://github.com/{DEFAULT_PDKS_REPO}) {pdk_ver_label}"
+    )
+    pins_map = pdk_upstream_pins or {}
     lines.extend([
         "",
-        f"### Open PDK Packs ([`plain-analog/pdks`](https://github.com/plain-analog/pdks) {pdk_ver_label})",
+        f"### Open PDK Packs ({pdk_heading_link})",
         "",
-        "| PDK | Description | Version | License | Profiles |",
+        "| PDK | Description | Upstream Pin | License | Profiles |",
         "| --- | --- | --- | --- | --- |",
     ])
     for pid, pspec in pdks.items():
         if not isinstance(pspec, dict):
             continue
-        pdk_repo = str(pspec.get("upstream_repo") or "plain-analog/pdks")
+        pdk_repo = str(pspec.get("upstream_repo") or DEFAULT_PDKS_REPO)
         pdk_link = f"[`{_md_escape(pid)}`](https://github.com/{pdk_repo}/tree/main/{pid})"
         desc = _md_escape(pspec.get("name") or pid)
-        ver = f"`v{_md_escape(str(pspec.get('version') or ''))}`" if pspec.get("version") else "—"
+        pin = pins_map.get(pid) or "—"
         lic = f"`{_md_escape(pspec.get('license') or '—')}`"
         in_profs: List[str] = []
         if pid in core_pdk_set:
@@ -219,11 +310,11 @@ def render_ecosystem_section(
         if pid in full_pdk_set:
             in_profs.append("`full`")
         prof_str = ", ".join(in_profs) if in_profs else "`--pdk`"
-        lines.append(f"| {pdk_link} | {desc} | {ver} | {lic} | {prof_str} |")
+        lines.append(f"| {pdk_link} | {desc} | {pin} | {lic} | {prof_str} |")
 
     lines.extend([
         "",
-        f"- All **{len(pdks)}** packs ship as self-contained `*-complete.tar.gz` archives with pre-bundled verified SPICE models, native TOA `lay` technology objects, 21 core `stdcells/`, and are pre-bundled in every `-core` and `-full` offline archive.",
+        f"- All **{len(pdks)}** packs ship in {pdk_heading_link} as self-contained `*-complete.tar.gz` archives with pre-bundled verified SPICE models, native TOA `lay` technology objects, 21 core `stdcells/` (plus 82 native BWP12T + Liberty on synthetic packs), and are pre-bundled in every `-core` and `-full` offline archive.",
     ])
 
     # Verified Compatible External Tools table
@@ -287,6 +378,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--tools-ref", default=DEFAULT_TOOLS_REF, help="Git ref/tag in plain-analog/tools (default: main)")
     ap.add_argument("--manifest", help="Optional local path or URL to manifest.json")
     ap.add_argument("--compatible", help="Optional local path or URL to compatible.json")
+    ap.add_argument("--pdks-dir", type=Path, help="Optional local plain-analog/pdks checkout for offline upstream pin lookup")
+    ap.add_argument("--no-pdk-upstream", action="store_true", help="Skip fetching PDK upstream.json files")
     ap.add_argument("--readme", type=Path, default=DEFAULT_README, help="Path to profile/README.md")
     ap.add_argument("--write", action="store_true", help="Write updated README in place")
     ap.add_argument("--check", action="store_true", help="Exit 1 if README is out of date")
@@ -304,7 +397,13 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     manifest = _load_json_source(manifest_src)
     compatible = _load_json_source(compat_src)
-    generated = render_ecosystem_section(manifest, compatible, tools_repo=args.tools_repo)
+    pdk_pins = {} if args.no_pdk_upstream else resolve_pdk_upstream_pins(manifest, pdks_dir=args.pdks_dir)
+    generated = render_ecosystem_section(
+        manifest,
+        compatible,
+        tools_repo=args.tools_repo,
+        pdk_upstream_pins=pdk_pins,
+    )
 
     existing = args.readme.read_text(encoding="utf-8").replace("\r\n", "\n")
     updated = splice_readme(existing, generated)
