@@ -16,14 +16,14 @@ Website: [https://plain-analog.github.io/](https://plain-analog.github.io/) · E
 
 ## Positioning
 
-PlainAnalog is a **loose, composable workflow proposal** built on independent plain-text open formats (`TOA 0.3`, `RNL 0.4`, `Laylark 0.2`, `Seancer`) and minimal native headless execution engines (`ngspice 47` + `ngspice-osdi-v0.4.0` OSDI plugins, unified `pa-verify 0.30.14` headless DRC/LVS/2.5D RC PEX engine) across Windows, macOS, and Linux (**zero Docker, zero WSL, zero Magic**).
+PlainAnalog is a **loose, composable workflow proposal** built on independent plain-text open formats (`TOA 0.3`, `RNL 0.4`, `Laylark 0.2`, `Seancer`) and minimal native headless execution engines (`ngspice`, `pa-verify`) across Windows, macOS, and Linux (**zero Docker, zero WSL, zero Magic**).
 
 ### What PlainAnalog Is NOT
 
 - **Not a monolithic Virtuoso GUI clone** trying to rebuild decades of interactive EDA suites in a browser.
 - **Not a black-box "prompt-to-chip" wrapper** that bypasses SPICE physics, PVT corners, DRC, LVS, or parasitic extraction.
 - **Not all-or-nothing lock-in** — adopt one format inside your existing SPICE/Virtuoso/Calibre flow, swap any simulator or verifier, or fork the full G0–G5 workflow.
-- **Not a commercial/NDA PDK redistribution** — public repos carry only MIT `ted-team/openpdk` synthetic mock PDKs (`mock180` default + 5 sibling nodes `mock130`–`mock28`) and permissive open foundry PDKs (`sky130A`, `gf180mcuD`, `ihp_sg13g2`).
+- **Not a commercial/NDA PDK redistribution** — public repos carry only permissive synthetic teaching PDKs and open foundry PDKs.
 
 ---
 
@@ -31,19 +31,61 @@ PlainAnalog is a **loose, composable workflow proposal** built on independent pl
 
 | Repository | Role |
 | --- | --- |
-| [`plain-analog/tools`](https://github.com/plain-analog/tools) | `v0.1.0-20270101.2` — Zero-binary turnkey installer (`install.sh` / `install.ps1` with default idempotent `PATH`, automatic `NGSPICE_OSDI_DIR`, and self-detecting `-core` / `-full` offline bundles), Python 3.9+ stdlib `bootstrap.py` with **5 atomic toolboxes** (`plain-core`, `open-sim`, `open-pv`, `remote-eda`, `viewers`), default `--profile core` (`minimal` compatibility alias) & `--profile full` (`mock180`, `sky130A`, `gf180mcuD`, `ihp_sg13g2`), `list-toolboxes`, incremental `upgrade --toolbox`, `install-skills` (5 version-locked skills), `ngspice 47` + `ngspice-osdi-v0.4.0` (4 bundled OSDI plugins `psp103.osdi`, `psp103_nqs.osdi`, `r3_cmc.osdi`, `mosvar.osdi` across all 5 platforms, offline `ihp_sg13g2` inverter verified), unified `pa-verify 0.30.14` (auto-upgrading zero-Qt headless `pv-engine` Ruby DRC/LVS + 2.5D RC `pa-verify pex`), 3 optional desktop viewers (`TOA Viewer 0.1.4`, `RNL Viewer 0.7.2`, `Laylark Viewer 0.2.4`), `doctor --json`, and 3 release tiers (`lite` 0.11 MiB, `-core` headless offline bundles 145–205 MiB, `-full` offline bundles 191–476 MiB) signed with Cosign & SLSA |
-| [`plain-analog/pdks`](https://github.com/plain-analog/pdks) | `v0.4.0` — 9 normalized `plain-analog-pdk/1` packs: 6 MIT `ted-team/openpdk` full-stack synthetic PDKs (`mock180` default 1P4M 1.8V + `mock130`, `mock90`, `mock65`, `mock40`, `mock28`; 18 ngspice corners verified) + 3 Apache-2.0 zero-Magic/zero-WSL open foundry packs (`sky130A`, `gf180mcuD`, and community-contributed `ihp_sg13g2` [IHP 130 nm SiGe BiCMOS, PR #1, `0.37 MiB` complete pack, 118 symbols, TOA tech `lay_32e5d9c8...`]); all 9 ship as self-contained `*-complete.tar.gz` Release archives with pre-bundled verified SPICE models (included in every `-core` and `-full` Offline Bundle for 100% air-gapped simulation), native TOA-sealed `backend/laylark/` (`lay_<40-hex>`, `toa check .` 0 errors), unified 2.5D RC `verification/pex/stack.json`, 21 core mixed-signal digital `stdcells/` per PDK, `_template/`, `pdk.py init`, `docs/HOW_TO_BUILD_A_PDK.md`, and `docs/CONVERT_PDK_FOR_AGENTS.md` |
-| [`plain-analog/project-template`](https://github.com/plain-analog/project-template) | Reference Git + TOA project layout (`AGENTS.md`, `STATE.yaml`, `project.yaml`, `scripts/run_flow.py`) and live-verified `mock180` 5T-OTA (`examples/ota-5t-mock/`: 7-corner PVT `43.70 dB` / `48.07 MHz` / `82.40°` / `38.83 µA` at `tt/27°C`, RNL `0/0/0/0`, Laylark `49/49` full assertions, `pa-verify` DRC `48/48` & LVS `MATCH`, 9 sealed TOA 0.3 objects incl. native `mock180` tech `lay`) |
-| [`plain-analog/plain-analog.github.io`](https://github.com/plain-analog/plain-analog.github.io) | Quick-entry website & bilingual ecosystem catalog (`en` + `zh`, Python stdlib static build), brand/badges, showcase renders, and `/llms.txt` agent portal |
+| [`plain-analog/tools`](https://github.com/plain-analog/tools) | Zero-binary turnkey installer (`install.sh` / `install.ps1` / stdlib `bootstrap.py`), modular `toolboxes`, `compatible.json`, `doctor --json`, version-locked agent skills, and signed `lite` / `-core` / `-full` multi-OS bundles |
+| [`plain-analog/pdks`](https://github.com/plain-analog/pdks) | Normalized `plain-analog-pdk/1` open PDK packs with verified SPICE models, native TOA `lay` technology objects, 2.5D RC PEX stacks, 21 core `stdcells/`, and `pdk.py` tooling |
+| [`plain-analog/project-template`](https://github.com/plain-analog/project-template) | Reference Git + TOA project layout (`AGENTS.md`, `STATE.yaml`, `project.yaml`, `scripts/run_flow.py`) and live-verified `mock180` 5T-OTA example (`examples/ota-5t-mock/`) |
+| [`plain-analog/plain-analog.github.io`](https://github.com/plain-analog/plain-analog.github.io) | Quick-entry website & bilingual ecosystem catalog (`en` + `zh`), brand/badges, showcase renders, and `/llms.txt` agent portal |
 
-## Independent Upstream Standards
+---
 
-| Standard | Docs | Upstream Repository | Release (MIT) |
-| --- | --- | --- | --- |
-| **TOA 0.3** (Content-addressed plain-text design database & `evd`) | [true-openaccess.github.io/toa](https://true-openaccess.github.io/toa) | [`true-openaccess/toa`](https://github.com/true-openaccess/toa) | `v0.3.4` / `viewer-v0.1.4` live |
-| **RNL 0.4** (Schematic intent & drawing inside SPICE/Spectre comments) | [rich-netlist.github.io/rnl](https://rich-netlist.github.io/rnl/) | [`rich-netlist/rnl`](https://github.com/rich-netlist/rnl) | `core-v0.7.1` / `viewer-v0.7.2` live |
-| **Laylark 0.2** (Typed procedural layout `.lyk` → GDSII & assertions) | [layout-lark.github.io/laylark](https://layout-lark.github.io/laylark) | [`layout-lark/laylark`](https://github.com/layout-lark/laylark) | `core-v0.2.4` / `viewer-v0.2.4` live |
-| **Seancer** (Optional remote simulation & verification gateway) | [many-question.github.io/seancer](https://many-question.github.io/seancer/) | [`many-question/seancer`](https://github.com/many-question/seancer) | `client/v0.4.2` live |
+<!-- BEGIN AUTO-GENERATED: ECOSYSTEM -->
+## Ecosystem Snapshot (Auto-Synced)
+
+> Synced from [`plain-analog/tools`](https://github.com/plain-analog/tools) (`manifest.json` & `compatible.json`) — Latest release [`v0.1.0-20270101.4`](https://github.com/plain-analog/tools/releases/tag/v0.1.0-20270101.4) (2027-01-01) · **10** Included tools across **6** toolboxes · **9** Open PDKs (`v0.4.0`) · **1** Verified Compatible external tool. Full bilingual catalog at [`plain-analog.github.io/ecosystem.html`](https://plain-analog.github.io/ecosystem.html).
+
+### Included Tools & Toolboxes
+
+| Tool | Toolbox | Role | Release | License | Upstream |
+| --- | --- | --- | --- | --- | --- |
+| **`toa`** _(fmt 0.3)_ | `plain-core` _(core)_ | Plain-text circuit object model, sealing, netlist assembly, and evidence ledger | `v0.3.4` | `MIT` | [`true-openaccess/toa`](https://github.com/true-openaccess/toa) |
+| **`rnl`** _(fmt 0.4)_ | `plain-core` _(core)_ | Plain-text schematic annotations embedded inside SPICE/Spectre netlists | `core-v0.7.1` | `MIT` | [`rich-netlist/rnl`](https://github.com/rich-netlist/rnl) |
+| **`laylark`** _(fmt 0.2)_ | `plain-core` _(core)_ | Plain-text procedural analog/mixed-signal layout language (.lyk), assertions, and GDSII generator | `core-v0.2.4` | `MIT` | [`layout-lark/laylark`](https://github.com/layout-lark/laylark) |
+| **`ngspice`** | `open-sim` | Minimal headless SPICE circuit simulator with spinit, XSPICE code models, and OSDI compact models | `ngspice-47` + `ngspice-osdi-v0.4.0` | `BSD-3-Clause` | [`ngspice/ngspice`](https://github.com/ngspice/ngspice) |
+| **`pa-verify`** | `open-pv` | Unified read-only headless DRC/LVS/2.5D-PEX CLI backed by pinned KLayout Python wheels and Qt-less pv-engine (strmrun + Ruby) | `v0.30.14` + `pv-engine-v0.30.14-r2` | `GPL-3.0-or-later` | [`KLayout/klayout`](https://github.com/KLayout/klayout) |
+| **`seancer`** | `remote-eda` | Remote EDA job scheduler client for offloading simulation and physical verification runs (remote server use optional) | `client/v0.4.2` | `MIT` | [`many-question/seancer`](https://github.com/many-question/seancer) |
+| **`toa-viewer`** | `viewers` | Optional interactive desktop browser for TOA libraries, interfaces, circuits, testbenches, layouts, and evidence records | `viewer-v0.1.4` | `MIT` | [`true-openaccess/toa`](https://github.com/true-openaccess/toa) |
+| **`rnl-viewer`** | `viewers` | Optional interactive desktop viewer for RNL schematics and TOA libraries | `viewer-v0.7.2` | `MIT` | [`rich-netlist/rnl`](https://github.com/rich-netlist/rnl) |
+| **`laylark-viewer`** | `viewers` | Optional interactive desktop viewer for Laylark (.lyk) layouts and GDSII inspection | `viewer-v0.2.4` | `MIT` | [`layout-lark/laylark`](https://github.com/layout-lark/laylark) |
+| **`adctoolbox`** | `toolbox-adc` _(online)_ | Python toolkit for ADC spectral metrics (ENOB, SNDR, SFDR, THD), sine fitting, INL/DNL, and SAR/redundancy weight calibration | `v0.9.4` | `MIT` | [`Arcadia-1/ADCToolbox`](https://github.com/Arcadia-1/ADCToolbox) |
+
+- `--profile core` _(default; `minimal` alias)_: `plain-core`, `open-sim`, `open-pv`, `remote-eda` + `mock180`
+- `--profile full`: adds `viewers`, `sky130A`, `gf180mcuD`, `ihp_sg13g2`
+- Optional online-only Python venv toolboxes (never bundled in `-core`/`-full`): `--toolbox toolbox-adc`
+
+### Open PDK Packs ([`plain-analog/pdks`](https://github.com/plain-analog/pdks) `v0.4.0`)
+
+| PDK | Description | Version | License | Profiles |
+| --- | --- | --- | --- | --- |
+| [`mock180`](https://github.com/plain-analog/pdks/tree/main/mock180) | mock180 Synthetic Teaching CMOS (1P4M, 180 nm, 1.8 V) | `v0.4.0` | `MIT` | `core`, `full` |
+| [`mock130`](https://github.com/plain-analog/pdks/tree/main/mock130) | mock130 Synthetic Teaching CMOS (1P4M, 130 nm, 1.2 V) | `v0.4.0` | `MIT` | `--pdk` |
+| [`mock90`](https://github.com/plain-analog/pdks/tree/main/mock90) | mock90 Synthetic Teaching CMOS (1P4M, 90 nm, 1.2 V) | `v0.4.0` | `MIT` | `--pdk` |
+| [`mock65`](https://github.com/plain-analog/pdks/tree/main/mock65) | mock65 Synthetic Teaching CMOS (1P4M, 65 nm, 1.2 V) | `v0.4.0` | `MIT` | `--pdk` |
+| [`mock40`](https://github.com/plain-analog/pdks/tree/main/mock40) | mock40 Synthetic Teaching CMOS (1P4M, 40 nm, 1.1 V) | `v0.4.0` | `MIT` | `--pdk` |
+| [`mock28`](https://github.com/plain-analog/pdks/tree/main/mock28) | mock28 Synthetic Teaching CMOS (1P4M, 28 nm, 0.9 V) | `v0.4.0` | `MIT` | `--pdk` |
+| [`sky130A`](https://github.com/plain-analog/pdks/tree/main/sky130A) | SkyWater SKY130A Open PDK Complete Pack | `v0.4.0` | `Apache-2.0` | `full` |
+| [`gf180mcuD`](https://github.com/plain-analog/pdks/tree/main/gf180mcuD) | GlobalFoundries GF180MCUD Open PDK Complete Pack | `v0.4.0` | `Apache-2.0` | `full` |
+| [`ihp_sg13g2`](https://github.com/plain-analog/pdks/tree/main/ihp_sg13g2) | IHP SG13G2 Open PDK Complete Pack | `v0.4.0` | `Apache-2.0` | `full` |
+
+- All **9** packs ship as self-contained `*-complete.tar.gz` archives with pre-bundled verified SPICE models, native TOA `lay` technology objects, 21 core `stdcells/`, and are pre-bundled in every `-core` and `-full` offline archive.
+
+### Verified Compatible Ecosystem Tools
+
+| Tool | Domain | Interop | Verified Ref | License | When to Use |
+| --- | --- | --- | --- | --- | --- |
+| [**Analog Canvas**](https://github.com/cascode-ai/analog-canvas) | `schematic` | RNL 0.4 | `mcp-v0.17.186` | `AGPL-3.0-only` | Only when the user explicitly wants an interactive manual GUI schematic editor with RNL 0.4 import/export. |
+
+- External tools are verified asynchronously by [`compat-check.yml`](https://github.com/plain-analog/tools/actions/workflows/compat-check.yml) and are **never bundled** into `-core` or `-full` offline archives. Run `python3 bootstrap.py list-compatible` to inspect.
+<!-- END AUTO-GENERATED: ECOSYSTEM -->
 
 ---
 
@@ -69,9 +111,9 @@ Set-Location tools
 python bootstrap.py doctor --json
 ```
 
-- **Modular toolboxes**: Run `python3 bootstrap.py list-toolboxes` to inspect `plain-core`, `open-sim`, `open-pv`, `remote-eda`, and `viewers`. Use `--toolbox plain-core,remote-eda --pdk none` (~40 MiB) for remote-cluster-only setups, `--profile full` for desktop viewers + `sky130A`/`gf180mcuD`/`ihp_sg13g2`, or `bootstrap.py upgrade --toolbox viewers` to add desktop viewers incrementally later.
-- **Built-in OSDI (`ngspice-osdi-v0.4.0`, all 5 platforms)**: Bundles `psp103.osdi`, `psp103_nqs.osdi`, `r3_cmc.osdi`, and `mosvar.osdi` with automatic `NGSPICE_OSDI_DIR` export — verified offline on all 5 platforms via `ihp_sg13g2` CMOS inverter transient simulation.
-- **Release tiers (`v0.1.0-20270101.2`)**: `lite` (0.11 MiB online bootstrapper), `-core` headless offline bundles (Windows 145 MiB, Linux x64 205 MiB — 57% lighter than `-full`, Linux arm64 171 MiB, macOS arm64 155 MiB, macOS x64 175 MiB; includes all 9 complete `pdks v0.4.0`), and `-full` offline bundles adding all 3 desktop viewers (Windows 191 MiB, Linux x64 476 MiB, macOS arm64 201 MiB, macOS x64 223 MiB; skipped on `linux-aarch64`).
+- **Inspect modular options**: `python3 bootstrap.py list-toolboxes` and `python3 bootstrap.py list-compatible`.
+- **Customize what you pull**: `--toolbox plain-core,remote-eda --pdk none` for lightweight remote-cluster setups, `--profile full` for desktop viewers + open foundry PDKs, `--toolbox toolbox-adc` for optional online Python science toolboxes, or `bootstrap.py upgrade --toolbox viewers` to expand an existing prefix incrementally.
+- **Release tiers**: Download `lite` (online bootstrapper), `-core` (headless air-gapped offline bundle), or `-full` (offline bundle with desktop viewers) from [`plain-analog/tools/releases`](https://github.com/plain-analog/tools/releases), all signed with Cosign & SLSA.
 
 > Pass `--no-path` (`-NoPath`) to keep shell profiles untouched; cleanly revert anytime via `bootstrap.py env --remove` or `bootstrap.py uninstall`.
 
@@ -82,7 +124,7 @@ Point Codex, Claude Code, Antigravity, OpenCode, or another coding agent at:
 - **Ecosystem index**: [`https://plain-analog.github.io/llms.txt`](https://plain-analog.github.io/llms.txt)
 - **Installation playbook**: [`plain-analog/tools/INSTALL_FOR_AGENTS.md`](https://github.com/plain-analog/tools/blob/main/INSTALL_FOR_AGENTS.md)
 - **Master workflow skill**: [`plain-analog/tools/skills/plain-analog/SKILL.md`](https://github.com/plain-analog/tools/blob/main/skills/plain-analog/SKILL.md)
-- **Project contract**: [`plain-analog/project-template/AGENTS.md`](https://github.com/plain-analog/project-template/blob/main/AGENTS.md)
+- **Project contract**: [`plain-analog/project-template/AGENTS.md`](https://github.com/plain-analog/project-template/AGENTS.md)
 - **Local PDK conversion SOP**: [`plain-analog/pdks/docs/CONVERT_PDK_FOR_AGENTS.md`](https://github.com/plain-analog/pdks/blob/main/docs/CONVERT_PDK_FOR_AGENTS.md)
 
 ### Bring Your Own Readonly PDK

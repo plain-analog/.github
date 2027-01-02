@@ -1,0 +1,75 @@
+name: Sync Organization Profile README
+
+on:
+  schedule:
+    # Daily at 04:00 UTC (1 hour after plain-analog/tools 03:00 UTC rolling release)
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+    inputs:
+      tools_ref:
+        description: "Git ref or tag in plain-analog/tools to sync from (default: main)"
+        required: false
+        default: "main"
+        type: string
+  pull_request:
+    paths:
+      - "scripts/**"
+      - "profile/README.md"
+      - ".github/workflows/sync-profile-readme.yml"
+
+concurrency:
+  group: sync-profile-readme
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout plain-analog/.github
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.head_ref || 'main' }}
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run sync script unit tests
+        run: python3 -B -m unittest discover -s scripts -p "test_*.py" -v
+
+      - name: Verify or update profile/README.md from plain-analog/tools
+        id: render
+        env:
+          TOOLS_REF: ${{ inputs.tools_ref || 'main' }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          if [ "${EVENT_NAME}" = "pull_request" ]; then
+            python3 -B scripts/sync_profile_readme.py --tools-ref "${TOOLS_REF}" --check --json
+          else
+            python3 -B scripts/sync_profile_readme.py --tools-ref "${TOOLS_REF}" --write --json > "${RUNNER_TEMP}/sync.json"
+            cat "${RUNNER_TEMP}/sync.json"
+            python3 -B scripts/sync_profile_readme.py --tools-ref "${TOOLS_REF}" --check
+            RELEASE_TAG="$(python3 -c 'import json,os; print(json.load(open(os.environ["RUNNER_TEMP"]+"/sync.json"))["release_tag"])')"
+            CHANGED="$(python3 -c 'import json,os; print("true" if json.load(open(os.environ["RUNNER_TEMP"]+"/sync.json"))["changed"] else "false")')"
+            echo "release_tag=${RELEASE_TAG}" >> "${GITHUB_OUTPUT}"
+            echo "changed=${CHANGED}" >> "${GITHUB_OUTPUT}"
+          fi
+
+      - name: Commit and push updated profile/README.md
+        if: github.event_name != 'pull_request' && steps.render.outputs.changed == 'true'
+        env:
+          RELEASE_TAG: ${{ steps.render.outputs.release_tag }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile/README.md
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(profile): sync ecosystem tables from plain-analog/tools (${RELEASE_TAG})"
+            git push origin main
+          fi
